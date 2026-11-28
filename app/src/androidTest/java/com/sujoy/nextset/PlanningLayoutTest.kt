@@ -12,8 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.sujoy.nextset.domain.*
 import com.sujoy.nextset.ui.*
 import java.time.*
-import java.time.temporal.WeekFields
-import java.util.Locale
+import java.time.temporal.TemporalAdjusters
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -47,8 +46,7 @@ class PlanningLayoutTest {
     @Test
     fun weeklyAnalysisRecalculatesWhenTheTimezoneChanges() {
         val today = LocalDate.of(2026, 11, 16)
-        val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
-        val start = today.minusDays(((today.dayOfWeek.value - first.value + 7) % 7).toLong())
+        val start = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
         val at = start.minusDays(1).atTime(23, 30).toInstant(ZoneOffset.UTC).toEpochMilli()
         val template =
             WorkoutTemplate(

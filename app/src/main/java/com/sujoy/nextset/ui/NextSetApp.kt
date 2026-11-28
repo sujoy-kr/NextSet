@@ -207,6 +207,7 @@ fun NextSetApp(application: NextSetApplication) {
                                 vm::sound,
                                 vm::setAdvance,
                                 vm::restAdvance,
+                                vm::weekStart,
                             ) {
                                 ReminderSettings(
                                     state.settings,

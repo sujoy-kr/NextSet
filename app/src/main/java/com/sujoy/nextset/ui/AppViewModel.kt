@@ -102,6 +102,8 @@ class AppViewModel(
 
     fun routine(plan: RoutinePlan) = action { preferences.routine(plan) }
 
+    fun weekStart(day: DayOfWeek) = action { preferences.weekStart(day) }
+
     fun reminders(enabled: Boolean) = action { preferences.reminders(enabled) }
 
     fun reminderMinute(minute: Int?) = action { preferences.reminderMinute(minute) }

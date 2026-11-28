@@ -13,7 +13,6 @@ import com.sujoy.nextset.R
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.time.temporal.WeekFields
 import java.util.Locale
 
 @Composable
@@ -24,6 +23,7 @@ fun HistoryCalendar(
     onMonth: (YearMonth) -> Unit,
     onDate: (LocalDate) -> Unit,
     onAll: () -> Unit,
+    first: DayOfWeek,
 ) {
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -39,7 +39,6 @@ fun HistoryCalendar(
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Next month")
             }
         }
-        val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
         Row {
             repeat(7) { offset ->
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {

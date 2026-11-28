@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.sujoy.nextset.R
+import com.sujoy.nextset.data.UserSettings
 import com.sujoy.nextset.domain.*
 import java.time.Instant
 import java.time.LocalDate
@@ -84,6 +85,7 @@ fun HistoryScreen(
                         dateValue = null
                         all = true
                     },
+                    (state?.settings ?: UserSettings()).weekStart,
                 )
             }
         if (filtered.isEmpty())

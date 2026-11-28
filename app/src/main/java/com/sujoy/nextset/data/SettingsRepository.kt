@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import com.sujoy.nextset.domain.*
 import java.io.IOException
+import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -44,6 +45,7 @@ data class UserSettings(
     val restAdvance: AdvanceMode = AdvanceMode.HOLD,
     val soundUri: String? = null,
     val routine: RoutinePlan = RoutinePlan(),
+    val weekStart: DayOfWeek = DayOfWeek.SUNDAY,
 )
 
 class SettingsRepository(context: Context) {
@@ -59,6 +61,7 @@ class SettingsRepository(context: Context) {
     private val routineModeKey = stringPreferencesKey("routine_mode")
     private val routineEntriesKey = stringPreferencesKey("routine_entries")
     private val routineStartKey = stringPreferencesKey("routine_start")
+    private val weekStartKey = stringPreferencesKey("week_start")
     val settings =
         store.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
@@ -93,6 +96,9 @@ class SettingsRepository(context: Context) {
                                 it[routineStartKey]?.let(LocalDate::parse)
                                     ?: LocalDate.ofEpochDay(0),
                         ),
+                    weekStart =
+                        DayOfWeek.entries.find { day -> day.name == it[weekStartKey] }
+                            ?: DayOfWeek.SUNDAY,
                 )
             }
 
@@ -119,6 +125,10 @@ class SettingsRepository(context: Context) {
                     .toString()
             it[routineStartKey] = plan.startDate.toString()
         }
+    }
+
+    suspend fun weekStart(day: DayOfWeek) {
+        store.edit { it[weekStartKey] = day.name }
     }
 
     suspend fun alertMode(mode: AlertMode) {

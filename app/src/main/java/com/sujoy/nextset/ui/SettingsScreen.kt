@@ -9,6 +9,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sujoy.nextset.R
 import com.sujoy.nextset.data.*
+import java.time.DayOfWeek
+import java.time.format.TextStyle
+import java.util.Locale
 
 @Composable
 fun SettingsScreen(
@@ -18,6 +21,7 @@ fun SettingsScreen(
     onSound: (String?) -> Unit,
     onSetAdvance: (AdvanceMode) -> Unit,
     onRestAdvance: (AdvanceMode) -> Unit,
+    onWeekStart: (DayOfWeek) -> Unit,
     notifications: @Composable () -> Unit = {},
 ) {
     LazyColumn(
@@ -52,6 +56,24 @@ fun SettingsScreen(
                             Modifier.padding(vertical = 18.dp),
                         )
                     }
+                }
+            }
+        }
+        item {
+            Text("Start of week", style = MaterialTheme.typography.titleLarge)
+            Text(
+                "Sets the first day in your week plan, history calendar and weekly analysis.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                repeat(7) { offset ->
+                    val day = DayOfWeek.SUNDAY.plus(offset.toLong())
+                    FilterChip(
+                        selected = settings.weekStart == day,
+                        onClick = { onWeekStart(day) },
+                        label = { Text(day.getDisplayName(TextStyle.FULL, Locale.getDefault())) },
+                    )
                 }
             }
         }

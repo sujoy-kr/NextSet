@@ -16,7 +16,6 @@ import com.sujoy.nextset.R
 import com.sujoy.nextset.domain.*
 import java.time.DayOfWeek
 import java.time.format.TextStyle
-import java.time.temporal.WeekFields
 import java.util.Locale
 
 @Composable
@@ -33,7 +32,7 @@ fun ScheduleScreen(
     val context = LocalContext.current
     var changingDate by rememberSaveable { mutableStateOf(false) }
     var draftDate by rememberSaveable { mutableStateOf<String?>(null) }
-    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val first = state.settings.weekStart
     LazyColumn(
         contentPadding = PaddingValues(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

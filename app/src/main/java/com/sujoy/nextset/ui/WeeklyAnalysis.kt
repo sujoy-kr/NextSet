@@ -7,16 +7,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.sujoy.nextset.domain.weeklyVolume
-import java.time.temporal.WeekFields
-import java.util.Locale
+import java.time.temporal.TemporalAdjusters
 
 @Composable
 fun WeeklyAnalysis(state: AppState) {
     var offset by rememberSaveable { mutableLongStateOf(0L) }
-    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
     val start =
         state.today
-            .minusDays(((state.today.dayOfWeek.value - first.value + 7) % 7).toLong())
+            .with(TemporalAdjusters.previousOrSame(state.settings.weekStart))
             .plusWeeks(offset)
     val zone = state.zone
     val volumes =
